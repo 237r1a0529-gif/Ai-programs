@@ -1,0 +1,23 @@
+def waterJug(jug1, jug2, target):
+    visited = set()
+
+    def dfs(x, y):
+        if (x, y) in visited:
+            return False
+        if x == target or y == target:
+            return True
+        
+        visited.add((x, y))
+
+        return (
+            dfs(jug1, y) or
+            dfs(x, jug2) or
+            dfs(0, y) or
+            dfs(x, 0) or
+            dfs(x - min(x, jug2 - y), y + min(x, jug2 - y)) or
+            dfs(x + min(y, jug1 - x), y - min(y, jug1 - x))
+        )
+
+    return dfs(0, 0)
+
+print(waterJug(4, 3, 2))
